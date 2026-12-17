@@ -86,3 +86,10 @@ Finalisasi-Project/assets/landing.js
 postman/collections/New Collection
 postman/environments/New Environment.environment.yaml
 postman/globals/workspace.globals.yaml
+
+# Node / vendor (unanchored: also catches backend/e2e, backend/tools/*)
+node_modules/
+vendor/
+
+# PHP
+.phpunit.result.cache
