@@ -19,6 +19,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // 1. Mengatasi error proxy dengan metode bawaan Laravel modern
         $middleware->trustProxies(at: '*');
 
+        // 3. Exclude SPA session endpoints from CSRF (Sanctum-style cookie login).
+        $middleware->validateCsrfTokens(except: ['api/auth/session-login', 'api/auth/session-logout']);
+
         // 2. Menggabungkan alias lama ('role') dengan alias peran baru
         $middleware->alias([
             'role'           => \App\Http\Middleware\CheckRole::class,

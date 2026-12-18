@@ -16,11 +16,7 @@ return new class extends Migration
       $table->foreignId('order_id')->unique()->constrained('orders')->onDelete('cascade');
       $table->foreignId('customer_id')->constrained('users')->onDelete('cascade');
       $table->foreignId('provider_id')->constrained('users')->onDelete('cascade');
-<<<<<<< HEAD
-      $table->integer('rating')->between(1, 5);
-=======
       $table->unsignedTinyInteger('rating');
->>>>>>> repo-b/main
       $table->text('comment')->nullable();
       $table->timestamps();
     });

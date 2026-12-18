@@ -16,19 +16,6 @@ class PaymentFactory extends Factory
   public function definition(): array
   {
     $order = Order::factory()->create();
-<<<<<<< HEAD
-
-    return [
-      'order_id' => $order->id,
-      'payment_type' => 'DP',
-      'amount' => $this->faker->numberBetween(10000, 200000),
-      'status' => 'PAID',
-      'provider' => null,
-      'external_payment_id' => null,
-      'paid_at' => now(),
-    ];
-  }
-=======
     $amount = $this->faker->numberBetween(50000, 200000);
     $commissionPercent = 10; // 10% commission
     $platformFee = intval($amount * $commissionPercent / 100);
@@ -94,5 +81,4 @@ class PaymentFactory extends Factory
       'refund_requested_at' => now(),
     ]);
   }
->>>>>>> repo-b/main
 }

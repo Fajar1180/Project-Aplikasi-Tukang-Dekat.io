@@ -7,10 +7,7 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-<<<<<<< HEAD
-=======
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
->>>>>>> repo-b/main
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -29,11 +26,6 @@ class User extends Authenticatable
         'name',
         'email',
         'phone',
-<<<<<<< HEAD
-        'password',
-        'role',
-        'status',
-=======
         'phone_number',
         'full_name',
         'profile_photo_path',
@@ -43,7 +35,6 @@ class User extends Authenticatable
         'city_id',
         'district_id',
         'provider_status',
->>>>>>> repo-b/main
     ];
 
     /**
@@ -74,8 +65,6 @@ class User extends Authenticatable
         return $this->hasOne(ProviderProfile::class);
     }
 
-<<<<<<< HEAD
-=======
     public function city(): BelongsTo
     {
         return $this->belongsTo(WilayahKota::class, 'city_id');
@@ -86,7 +75,6 @@ class User extends Authenticatable
         return $this->belongsTo(WilayahKecamatan::class, 'district_id');
     }
 
->>>>>>> repo-b/main
     public function customerOrders(): HasMany
     {
         return $this->hasMany(Order::class, 'customer_id');
@@ -96,8 +84,6 @@ class User extends Authenticatable
     {
         return $this->hasMany(Order::class, 'provider_id');
     }
-<<<<<<< HEAD
-=======
 
     public function customerReviews(): HasMany
     {
@@ -113,5 +99,4 @@ class User extends Authenticatable
     {
         return $this->hasMany(ProviderPayout::class, 'provider_id');
     }
->>>>>>> repo-b/main
 }

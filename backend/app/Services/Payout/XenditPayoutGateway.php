@@ -49,32 +49,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
             // Persist provider response if available
             if ($res) {
                 try {
-<<<<<<< HEAD
-                    try {
-                        @file_put_contents(base_path('storage/gateway_debug_precreate.txt'), json_encode(['pre' => true]));
-                        $pathValue = null;
-                        if (is_object($res) && method_exists($res, 'effectiveUri')) {
-                            try {
-                                $pathValue = $res->effectiveUri() ? (string) $res->effectiveUri() : null;
-                            } catch (\Throwable $_) {
-                                $pathValue = null;
-                            }
-                        }
-
-                        PayoutProviderResponse::create([
-                            'provider' => 'xendit',
-                            'transaction_reference' => $res->json()['id'] ?? ($res->json()['reference'] ?? null),
-                            'path' => $pathValue,
-                            'request_body' => $variants[0] ?? null,
-                            'response_body' => $res->json() ?? ['body' => $res->body()],
-                            'status_code' => $res->status(),
-                        ]);
-                        @file_put_contents(base_path('storage/gateway_debug_postcreate.txt'), json_encode(['post' => true]));
-                    } catch (\Throwable $e) {
-                        @file_put_contents(base_path('storage/gateway_debug_create_err.txt'), $e->getMessage());
-                        Log::warning('xendit.persist_response_failed', ['err' => $e->getMessage()]);
-                    }
-=======
                     $pathValue = null;
                     if (is_object($res) && method_exists($res, 'effectiveUri')) {
                         try {
@@ -92,7 +66,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
                         'response_body' => $res->json() ?? ['body' => $res->body()],
                         'status_code' => $res->status(),
                     ]);
->>>>>>> repo-b/main
                 } catch (\Throwable $e) {
                     Log::warning('xendit.persist_response_failed', ['err' => $e->getMessage()]);
                 }
@@ -188,35 +161,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
 
     protected function attemptPathsAndVariants(array $paths, array $variants)
     {
-<<<<<<< HEAD
-        foreach ($paths as $path) {
-            foreach ($variants as $requestBody) {
-                $res = $this->postToPath($path, $requestBody);
-
-                if (env('XENDIT_DEBUG', false)) {
-                    try {
-                        Log::debug('xendit.request', ['path' => $path, 'request' => $requestBody, 'status' => $res->status(), 'body' => $res->body()]);
-                    } catch (\Throwable $e) {
-                        Log::warning('xendit.debug.log_failed', ['err' => $e->getMessage()]);
-                    }
-                }
-
-                // If validation error, try a sanitized JSON retry and a form fallback
-                $jsonBody = null;
-                try {
-                    $jsonBody = $res->json();
-                } catch (\Throwable $e) {
-                    $jsonBody = null;
-                }
-
-                if ($jsonBody && (data_get($jsonBody, 'error_code') === 'API_VALIDATION_ERROR' || $res->status() === 422)) {
-                    $res = $this->handleValidationErrorRetry($res, $path, $requestBody);
-                }
-
-                if ($res->status() !== 404) {
-                    return $res;
-                }
-=======
         $maxAttempts = (int) env('XENDIT_RETRY_ATTEMPTS', 3);
         $backoffMs = (int) env('XENDIT_RETRY_BACKOFF_MS', 25);
 
@@ -280,7 +224,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
                     }
 
                 } while ($attempt < $maxAttempts);
->>>>>>> repo-b/main
             }
         }
 
@@ -325,12 +268,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
 
         // Retry JSON
         $res = $this->postToPath($path, $sanitized);
-<<<<<<< HEAD
-        if (env('XENDIT_DEBUG', false)) {
-            Log::debug('xendit.request.sanitized', ['path' => $path, 'request' => $sanitized, 'status' => $res->status(), 'body' => $res->body()]);
-        }
-=======
->>>>>>> repo-b/main
 
         try {
             $jsonBody2 = $res->json();
@@ -344,13 +281,6 @@ class XenditPayoutGateway implements PayoutGatewayInterface
                 'Authorization' => 'Basic ' . base64_encode($this->apiKey . ':'),
                 'X-IDEMPOTENCY-KEY' => 'idem_' . sha1(($sanitized['external_id'] ?? uniqid('', true)) . $path),
             ])->timeout(15)->post($this->baseUrl . $path, $sanitized);
-<<<<<<< HEAD
-
-            if (env('XENDIT_DEBUG', false)) {
-                Log::debug('xendit.request.sanitized.form', ['path' => $path, 'request' => $sanitized, 'status' => $res->status(), 'body' => $res->body()]);
-            }
-=======
->>>>>>> repo-b/main
         }
 
         return $res;

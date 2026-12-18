@@ -111,6 +111,43 @@ Seeder (`database/seeders/`) membuat data kategori, provider, dan pengguna demo.
 
 ---
 
+## 🚀 Cara Menjalankan (Live Demo)
+
+Langkah cepat menjalankan backend Laravel (dashboard web + API) secara lokal:
+
+```bash
+# 1) Kloning & masuk ke backend
+git clone https://github.com/Fajar1180/Project-Aplikasi-Tukang-Dekat.io.git
+cd Project-Aplikasi-Tukang-Dekat.io/backend
+
+# 2) Install dependensi PHP
+composer install
+
+# 3) Siapkan environment
+cp .env.example .env
+# Atur di .env: DB_CONNECTION=mysql, DB_DATABASE=<nama_db>, DB_USERNAME=root, DB_PASSWORD=
+php artisan key:generate
+
+# 4) Migrasi & seed (data demo + akun admin)
+php artisan migrate --seed
+
+# 5) Build aset frontend (butuh Node.js)
+npm install && npm run build
+
+# 6) Jalankan server
+php artisan serve --host=127.0.0.1 --port=8085
+```
+
+7) Buka `http://127.0.0.1:8085` di browser:
+   - Halaman depan (landing) di `/`
+   - Login demo di `/login` (akun admin default dibuat `AdminSeeder`; lihat `database/seeders/AdminSeeder.php` — bisa di-override via env `ADMIN_SEED_EMAIL`/`ADMIN_SEED_PASSWORD`)
+   - Dashboard admin di `/admin/dashboard` (butuh login)
+   - Endpoint API di `http://127.0.0.1:8085/api/...`
+
+> Aplikasi mobile (Flutter) ada di folder `mobile/` — jalankan sesuai bagian *Cara Instalasi → Mobile*. Screenshot UI di bawah diambil dari backend Laravel via `scripts/capture_screenshots.py` (Playwright, headless Chromium).
+
+---
+
 ## Struktur Repository
 
 ```
@@ -142,3 +179,31 @@ Beberapa berkas masih membawa *marker* merge conflict (`<<<<<<<`/`=======`/`>>>>
 - `mobile/pubspec.yaml`, beberapa `mobile/lib/**.dart`
 
 Untuk menjalankan aplikasi secara utuh, selesaikan konflik pada file-file tersebut (pilih sisi `HEAD` atau `repo-b/main` secara konsisten, lalu hapus marker-nya). Verifikasi dengan `php -l` (backend) dan `flutter analyze` (mobile) setelah konflik terselesaikan.
+
+> Update: seluruh *marker* conflict di `backend/` (routes, controllers, models, migrations, seeders, views) sudah terselesaikan dan backend dapat dijalankan. File `mobile/` masih membawa marker conflict dan perlu diselesaikan sebelum `flutter pub get` / `flutter run`.
+
+---
+
+## 📸 Tampilan Aplikasi
+
+Screenshot diambil dari backend Laravel (via `scripts/capture_screenshots.py`, Chromium headless 1440×900 @2x).
+
+### Halaman Depan (Landing)
+![Landing page TukangDekat](docs/img/01-home.png)
+Halaman depan TukangDekat: navigasi Login/Register dan hero "Temukan Tukang Profesional".
+
+### Form Login
+![Halaman login](docs/img/02-login.png)
+Login berbasis sesi server (Sanctum) — dipakai dashboard web & panel admin.
+
+### Dashboard Admin
+![Dashboard admin](docs/img/03-admin-dashboard.png)
+Ringkasan total user, provider, order aktif, dan aktivitas/notifikasi admin.
+
+### Manajemen Kategori Jasa
+![Manajemen kategori](docs/img/04-admin-categories.png)
+Tabel kategori layanan (service list) dengan aksi tambah kelola kategori.
+
+### Pemesanan & Pembayaran
+![Pemesanan dan pembayaran](docs/img/05-admin-orders.png)
+Dashboard order & pembayaran untuk pemantauan transaksi dan settlement.

@@ -5,33 +5,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 Route::get('/', function () {
-<<<<<<< HEAD
-    return view('welcome');
-});
-
-// Auth routes (kept for compatibility with views that reference route('login'))
-Route::get('/login', function () {
-    return redirect('/');
-})->name('login');
-Route::get('/register', function () {
-    return redirect('/');
-})->name('register');
-
-// Admin/Treasurer UI
-use App\Http\Controllers\Admin\TreasurerWebController;
-use App\Http\Controllers\Api\TreasurerController;
-use App\Http\Controllers\Admin\ProviderPayoutController;
-
-Route::middleware(['auth'])->group(function () {
-    Route::get('/admin/treasurer/payments', [TreasurerWebController::class, 'index'])->name('admin.treasurer.report');
-
-    // Provider payouts UI + actions
-    Route::get('/admin/treasurer/provider-payouts', [ProviderPayoutController::class, 'index'])->name('admin.treasurer.provider_payouts');
-    Route::post('/admin/treasurer/provider-payouts/{id}/send', [ProviderPayoutController::class, 'send'])->name('admin.treasurer.provider_payouts.send');
-    Route::post('/admin/treasurer/provider-payouts/send-batch', [ProviderPayoutController::class, 'sendBatch'])->name('admin.treasurer.provider_payouts.send_batch');
-    Route::get('/admin/treasurer/provider-payouts/{id}', [ProviderPayoutController::class, 'detail'])->name('admin.treasurer.provider_payouts.detail');
-    Route::post('/admin/treasurer/provider-payouts/{id}/retry', [ProviderPayoutController::class, 'retry'])->name('admin.treasurer.provider_payouts.retry');
-=======
     return view('landing');
 });
 
@@ -85,7 +58,6 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/admin/treasurer/provider-payouts/send-batch', [App\Http\Controllers\Admin\ProviderPayoutController::class, 'sendBatch'])->name('admin.treasurer.provider_payouts.send_batch');
     Route::get('/admin/treasurer/provider-payouts/{id}', [App\Http\Controllers\Admin\ProviderPayoutController::class, 'detail'])->name('admin.treasurer.provider_payouts.detail');
     Route::post('/admin/treasurer/provider-payouts/{id}/retry', [App\Http\Controllers\Admin\ProviderPayoutController::class, 'retry'])->name('admin.treasurer.provider_payouts.retry');
->>>>>>> repo-b/main
 
     // Route to trigger provider payouts (admin/treasurer only)
     Route::post('/admin/treasurer/process-payouts', function (Illuminate\Http\Request $request) {
@@ -135,10 +107,3 @@ Route::middleware(['auth'])->group(function () {
         return redirect()->back()->with('status', 'Payouts processed');
     })->name('admin.treasurer.process_payouts');
 });
-<<<<<<< HEAD
-
-Route::middleware(['auth:sanctum'])->group(function () {
-    Route::get('/api/treasurer/payments/report', [TreasurerController::class, 'paymentReport'])->name('api.treasurer.report');
-});
-=======
->>>>>>> repo-b/main

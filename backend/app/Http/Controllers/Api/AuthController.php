@@ -3,54 +3,6 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
-<<<<<<< HEAD
-use App\Models\User;
-use App\Models\ProviderProfile;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
-use Laravel\Sanctum\PersonalAccessToken;
-use Illuminate\Validation\ValidationException;
-
-class AuthController extends Controller
-{
-    /**
-     * Register user baru
-     */
-    public function register(Request $request)
-    {
-        $validated = $request->validate([
-            'name' => 'required|string|max:100',
-            'email' => 'required|string|email|unique:users',
-            'phone' => 'required|string|max:30',
-            'password' => 'required|string|min:6',
-            'role' => 'required|in:CUSTOMER,PROVIDER',
-        ]);
-
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'phone' => $validated['phone'],
-            'password' => Hash::make($validated['password']),
-            'role' => $validated['role'],
-            'status' => 'ACTIVE',
-        ]);
-
-        // Jika provider, buat provider profile
-        if ($validated['role'] === 'PROVIDER') {
-            ProviderProfile::create([
-                'user_id' => $user->id,
-                'is_verified' => false,
-            ]);
-        }
-
-        return response()->json([
-            'message' => 'registered',
-            'data' => [
-                'user_id' => $user->id,
-                'role' => $user->role,
-            ],
-        ], 201);
-=======
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\ProviderProfile;
@@ -138,35 +90,11 @@ class AuthController extends Controller
             Log::error('Register error: ' . $e->getMessage(), ['trace' => $e->getTraceAsString()]);
             return $this->internalServerError('Failed to register user');
         }
->>>>>>> repo-b/main
     }
 
     /**
      * Login user
      */
-<<<<<<< HEAD
-    public function login(Request $request)
-    {
-        $validated = $request->validate([
-            'email' => 'required|string|email',
-            'password' => 'required|string',
-        ]);
-
-        $user = User::query()->where('email', $validated['email'])->first();
-
-        if (!$user || !Hash::check($validated['password'], $user->password)) {
-            throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
-            ]);
-        }
-
-        $token = $user->createToken('api-token')->plainTextToken;
-
-        return response()->json([
-            'message' => 'ok',
-            'token' => $token,
-            'user' => [
-=======
     public function login(LoginRequest $request)
     {
         try {
@@ -187,15 +115,10 @@ class AuthController extends Controller
             $token = $user->createToken('api-token')->plainTextToken;
 
             $userData = [
->>>>>>> repo-b/main
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
                 'role' => $user->role,
-<<<<<<< HEAD
-            ],
-        ], 200);
-=======
                 'full_name' => $user->full_name,
                 'phone_number' => $user->phone_number,
                 'profile_photo_path' => $user->profile_photo_path,
@@ -240,7 +163,6 @@ class AuthController extends Controller
                 'role' => $user?->role,
             ],
         ], 'Session login successful', 200);
->>>>>>> repo-b/main
     }
 
     /**
@@ -248,20 +170,11 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
-<<<<<<< HEAD
-        // Revoke current token
-=======
->>>>>>> repo-b/main
         $token = $request->user()?->currentAccessToken();
         if ($token instanceof PersonalAccessToken) {
             $token->delete();
         }
 
-<<<<<<< HEAD
-        return response()->json([
-            'message' => 'logged_out',
-        ], 200);
-=======
         return $this->success(null, 'Logged out successfully', 200);
     }
 
@@ -307,6 +220,5 @@ class AuthController extends Controller
         }
 
         return null;
->>>>>>> repo-b/main
     }
 }

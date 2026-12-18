@@ -15,19 +15,11 @@ class OrderFactory extends Factory
 
   public function definition(): array
   {
-<<<<<<< HEAD
-    $customer = User::factory()->create(['role' => 'CUSTOMER']);
-    $provider = User::factory()->create(['role' => 'PROVIDER']);
-
-    return [
-      'order_code' => 'ORD-' . now()->format('Ymd') . '-' . rand(1000, 9999),
-=======
     $customer = User::factory()->customer()->create();
     $provider = User::factory()->provider()->create();
 
     return [
       'order_code' => 'ORD-' . now()->format('Ymd') . '-' . str_pad(rand(1, 9999), 4, '0', STR_PAD_LEFT),
->>>>>>> repo-b/main
       'customer_id' => $customer->id,
       'provider_id' => $provider->id,
       'category_id' => null,
@@ -40,8 +32,6 @@ class OrderFactory extends Factory
       'status' => 'CREATED',
     ];
   }
-<<<<<<< HEAD
-=======
 
   /**
    * Create an order in ASSIGNED status.
@@ -83,5 +73,4 @@ class OrderFactory extends Factory
       'status' => 'CANCELLED',
     ]);
   }
->>>>>>> repo-b/main
 }

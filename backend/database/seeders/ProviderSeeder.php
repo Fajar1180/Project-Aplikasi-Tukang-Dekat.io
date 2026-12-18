@@ -6,10 +6,6 @@ use Illuminate\Database\Seeder;
 use App\Models\User;
 use App\Models\ProviderProfile;
 use App\Models\ProviderService;
-<<<<<<< HEAD
-use Illuminate\Support\Facades\Hash;
-
-=======
 use App\Models\ProviderCoverage;
 use App\Models\ServiceCategory;
 use App\Models\WilayahKota;
@@ -17,7 +13,6 @@ use App\Models\WilayahKecamatan;
 use Illuminate\Support\Facades\Hash;
 
 
->>>>>>> repo-b/main
 class ProviderSeeder extends Seeder
 {
   /**
@@ -39,12 +34,8 @@ class ProviderSeeder extends Seeder
           'area' => 'Bojongloa Kaler',
           'address' => 'Jl. Merdeka No. 123',
         ],
-<<<<<<< HEAD
-        'category_ids' => [1],
-=======
         'coverage_city' => 'Bandung',
         'category_ids' => ['Listrik'],
->>>>>>> repo-b/main
       ],
       [
         'user' => [
@@ -58,12 +49,8 @@ class ProviderSeeder extends Seeder
           'area' => 'Bojongloa Kaler',
           'address' => 'Jl. Ahmad Yani No. 456',
         ],
-<<<<<<< HEAD
-        'category_ids' => [2],
-=======
         'coverage_city' => 'Bandung',
         'category_ids' => ['Plumbing'],
->>>>>>> repo-b/main
       ],
       [
         'user' => [
@@ -77,12 +64,8 @@ class ProviderSeeder extends Seeder
           'area' => 'Bojongloa Kaler',
           'address' => 'Jl. Sudirman No. 789',
         ],
-<<<<<<< HEAD
-        'category_ids' => [3],
-=======
         'coverage_city' => 'Bandung',
         'category_ids' => ['AC'],
->>>>>>> repo-b/main
       ],
     ];
 
@@ -91,32 +74,6 @@ class ProviderSeeder extends Seeder
       $userData = $providerData['user'];
       $profileData = $providerData['profile'];
 
-<<<<<<< HEAD
-      // Create user
-      $user = User::create(array_merge($userData, [
-        'password' => Hash::make('password123'),
-        'role' => 'PROVIDER',
-        'status' => 'ACTIVE',
-      ]));
-
-      // Create provider profile
-      $profile = ProviderProfile::create(array_merge($profileData, [
-        'user_id' => $user->id,
-        'is_verified' => true,
-        'avg_rating' => 0,
-      ]));
-
-      // Create services
-      foreach ($categoryIds as $categoryId) {
-        ProviderService::create([
-          'provider_profile_id' => $profile->id,
-          'category_id' => $categoryId,
-          'name' => 'Service Standard',
-          'base_price' => 150000,
-          'price_unit' => 'per kunjungan',
-          'is_active' => true,
-        ]);
-=======
       // Create or update user by unique email
       $user = User::updateOrCreate(
         ['email' => $userData['email']],
@@ -174,7 +131,6 @@ class ProviderSeeder extends Seeder
             ['is_active' => true],
           );
         }
->>>>>>> repo-b/main
       }
     }
   }
